@@ -36,6 +36,15 @@ repositories {
         name = 'RWTH-MontiCore'
         url  = 'https://nexus.se.rwth-aachen.de/content/groups/public/'
     }
+    // Published mcfootball-generator JAR (for CI builds)
+    maven {
+        name = 'GitHubPackages'
+        url  = uri('https://maven.pkg.github.com/omer3kale/GOODFELLAZSSS')
+        credentials {
+            username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
+            password = project.findProperty('gpr.key')  ?: System.getenv('GITHUB_TOKEN')
+        }
+    }
 }
 
 dependencies {
