@@ -1,0 +1,51 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * GOODFELLAZSSS-BACKEND — build.gradle
+ * Spring Boot backend for MCFootball.
+ *
+ * Consumes the published mcfootball-generator JAR which includes:
+ *   • MontiCore-generated parser + AST for FootballSite DSL
+ *   • CoCo validators (FootballSiteCoCos)
+ *   • FootballSiteTool + FreeMarker templates
+ *
+ * Dependencies:
+ *   • mavenLocal() — for locally published generator during dev
+ *   • RWTH Nexus — for MontiCore 7.7.0-SNAPSHOT transitive deps
+ *   • mavenCentral() — for Spring Boot + everything else
+ * ───────────────────────────────────────────────────────────────────── */
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.7.18'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'io.github.omer3kale'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    // MontiCore 7.7.0-SNAPSHOT transitive deps live here
+    maven {
+        name = 'RWTH-MontiCore'
+        url  = 'https://nexus.se.rwth-aachen.de/content/groups/public/'
+    }
+}
+
+dependencies {
+    // MCFootball generator — parser, AST, CoCos, templates
+    implementation 'io.github.omer3kale:mcfootball-generator:1.0.0'
+
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
